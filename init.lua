@@ -29,15 +29,19 @@ local git_bash = "C:/Program Files/Git/bin/bash.exe"
 
 vim.api.nvim_create_user_command("Bash", function()
   vim.cmd.enew()
-  vim.fn.termopen({ git_bash, "--login", "-i" })
+  vim.fn.jobstart({ git_bash, "--login", "-i" }, { term = true })
   vim.cmd.startinsert()
 end, {})
 
 vim.api.nvim_create_user_command("Buildjava", function() 
     vim.cmd("Bash")
-    vim.cmd("./gradlew build")
-end,
-{}
+    vim.api.nvim_chan_send(vim.b.terminal_job_id, "./gradlew build\n")
+end, {})
+
+vim.api.nvim_create_user_command("Deployjava", function()
+    vim.cmd("Bash")
+    vim.api.nvim_chan_send(vim.b.terminal_job_id, "./gradlew deploy\n")
+end, {}
 )
 
 vim.opt.clipboard = "unnamedplus"
