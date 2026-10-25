@@ -16,13 +16,6 @@ if vim.fn.exists(":LspLog") ~= 2 then
   end, { desc = "Open the LSP client log" })
 end
 
-if vim.fn.exists(":LspDebug") ~= 2 then
-  vim.api.nvim_create_user_command("LspDebug", function()
-    vim.lsp.log.set_level("debug")
-    vim.notify("LSP debug logging enabled; reopen the Java file, then inspect :LspLog", vim.log.levels.INFO)
-  end, { desc = "Enable detailed LSP logging" })
-end
-
 local git_bash = "C:/Program Files/Git/bin/bash.exe"
 
 vim.api.nvim_create_user_command("Bash", function()
