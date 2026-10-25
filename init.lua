@@ -4,6 +4,15 @@ vim.g.loaded_netrwPlugin = 1
 
 require("nvim-tree").setup()
 
+local startupgroup = vim.api.nvim_create_augroup("startup_actions", {clear = true})
+
+vim.api.nvim_create_autocmd("VimEnter", {
+    group = startupgroup,
+    callback = function()
+	vim.cmd("NvimTreeOpen")
+    end,
+})
+
 if vim.fn.exists(":LspInfo") ~= 2 then
   vim.api.nvim_create_user_command("LspInfo", function()
     vim.cmd("checkhealth vim.lsp")
