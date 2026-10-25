@@ -27,20 +27,23 @@ end
 
 local git_bash = "C:/Program Files/Git/bin/bash.exe"
 
-vim.api.nvim_create_user_command("Bash", function()
+-- Opens git bash 
+vim.api.nvim_create_user_command("B", function()
   vim.cmd.enew()
   vim.fn.jobstart({ git_bash, "--login", "-i" }, { term = true })
   vim.cmd.startinsert()
 end, {})
 
+-- Builds in wpilib projects, autosaves for spotless stuff
 vim.api.nvim_create_user_command("Buildjava", function() 
-    vim.cmd("Bash")
+    vim.cmd("B")
     vim.api.nvim_chan_send(vim.b.terminal_job_id, "./gradlew build\n")
     vim.cmd("wa")
 end, {})
 
+-- Deploy robot code in wpilib projects
 vim.api.nvim_create_user_command("Deployjava", function()
-    vim.cmd("Bash")
+    vim.cmd("B")
     vim.api.nvim_chan_send(vim.b.terminal_job_id, "./gradlew deploy\n")
     vim.cmd("wa")
 end, {}
