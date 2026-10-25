@@ -44,6 +44,16 @@ vim.api.nvim_create_user_command("Deployjava", function()
 end, {}
 )
 
+vim.api.nvim_create_user_command("TO", function()
+    vim.cmd("NvimTreeOpen")
+end, {}
+)
+
+vim.api.nvim_create_user_command("TC", function()
+    vim.cmd("NvimTreeClose")
+end, {}
+)
+
 vim.opt.clipboard = "unnamedplus"
 
 vim.opt.tabstop = 8 
