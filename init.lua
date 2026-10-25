@@ -33,6 +33,13 @@ vim.api.nvim_create_user_command("Bash", function()
   vim.cmd.startinsert()
 end, {})
 
+vim.api.nvim_create_user_command("Buildjava", function() 
+    vim.cmd("Bash")
+    vim.cmd("./gradlew build")
+end,
+{}
+)
+
 vim.opt.clipboard = "unnamedplus"
 
 vim.opt.tabstop = 8 
