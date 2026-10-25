@@ -44,7 +44,7 @@ vim.api.nvim_create_user_command("Deployjava", function()
 end, {}
 )
 
-vim.api.nvim_create_user_command("TO", function()
+vim.api.nvim_create_user_command("T", function()
     vim.cmd("NvimTreeOpen")
 end, {}
 )
