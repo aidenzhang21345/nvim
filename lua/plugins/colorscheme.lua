@@ -1,15 +1,16 @@
 return {
-  "folke/tokyonight.nvim",
+  "catppuccin/nvim",
   lazy = false,
   priority = 1000,
   config = function()
-    require("tokyonight").setup({
+    require("catppuccin").setup({
       transparent = true,
+      transparent_background = true,
       styles = {
         sidebars = "transparent",
         floats = "transparent",
       },
     })
-    vim.cmd.colorscheme("tokyonight")
+    vim.cmd.colorscheme("catppuccin-nvim")
   end,
 }
