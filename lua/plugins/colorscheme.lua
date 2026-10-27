@@ -5,7 +5,7 @@ return {
   config = function()
     require("catppuccin").setup({
       transparent = true,
-      transparent_background = true,
+      transparent_background = false,
       styles = {
         sidebars = "transparent",
         floats = "transparent",

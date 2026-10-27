@@ -73,13 +73,3 @@ vim.diagnostic.config(
 				update_in_insert = true,
 		}
 )
-
-vim.cmd.highlight({"Normal", "guibg=NONE"})
-vim.cmd.highlight({"Normal", "ctermbg=NONE"})
-
-vim.cmd.highlight({"NvimTreeNormal", "guibg=NONE"})
-vim.cmd.highlight({"NvimTreeNormalNC", "ctermbg=NONE"})
-
-vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = "NONE" })
-vim.api.nvim_set_hl(0, "NvimTreeNormalNC", { bg = "NONE" })
-vim.api.nvim_set_hl(0, "NvimTreeEndOfBuffer", { bg = "NONE" })
