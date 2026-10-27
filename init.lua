@@ -59,6 +59,12 @@ vim.api.nvim_create_user_command("TC", function()
 end, {}
 )
 
+-- Runs currently opened racket file
+vim.api.nvim_create_user_command("Runracket", function()
+    vim.cmd("!racket " .. vim.fn.expand('%'))
+end, {}
+)
+
 vim.opt.clipboard = "unnamedplus"
 
 vim.opt.tabstop = 8 
