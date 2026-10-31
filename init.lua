@@ -44,10 +44,7 @@ vim.api.nvim_create_user_command("Runracket", function()
 end, {}
 )
 
-vim.api.nvim_create_user_command("O", function()
-    vim.cmd("Oil")
-end, {}
-)
+vim.keymap.set('n', "n", ":Oil --float\n")
 
 vim.opt.clipboard = "unnamedplus"
 
@@ -63,3 +60,7 @@ vim.diagnostic.config(
 				update_in_insert = true,
 		}
 )
+
+vim.api.nvim_set_hl(0, "OilFloat", { bg = "NONE", ctermbg = "NONE" })
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE", ctermbg = "NONE" })
+vim.api.nvim_set_hl(0, "FloatBorder", { bg = "NONE", ctermbg = "NONE" })
