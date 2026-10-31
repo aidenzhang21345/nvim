@@ -2,17 +2,6 @@ require("config.lazy")
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
-require("nvim-tree").setup()
-
-local startupgroup = vim.api.nvim_create_augroup("startup_actions", {clear = true})
-
-vim.api.nvim_create_autocmd("VimEnter", {
-    group = startupgroup,
-    callback = function()
-	vim.cmd("NvimTreeOpen")
-    end,
-})
-
 if vim.fn.exists(":LspInfo") ~= 2 then
   vim.api.nvim_create_user_command("LspInfo", function()
     vim.cmd("checkhealth vim.lsp")
@@ -46,16 +35,6 @@ vim.api.nvim_create_user_command("Deployjava", function()
     vim.cmd("B")
     vim.api.nvim_chan_send(vim.b.terminal_job_id, "./gradlew deploy\n")
     vim.cmd("wa")
-end, {}
-)
-
-vim.api.nvim_create_user_command("T", function()
-    vim.cmd("NvimTreeOpen")
-end, {}
-)
-
-vim.api.nvim_create_user_command("TC", function()
-    vim.cmd("NvimTreeClose")
 end, {}
 )
 
