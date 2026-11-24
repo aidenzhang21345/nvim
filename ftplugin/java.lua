@@ -6,9 +6,13 @@ end
 
 local jdtls = require("jdtls")
 
--- JDTLS runtime (this Mason build requires Java 25+) and project JDK
+-- JDTLS runtime (this Mason build requires Java 25+).
 local jdtls_java = "C:/Program Files/Java/jdk-26.0.2/bin/java.exe"
-local project_jdk = "C:/Users/Public/wpilib/2026/jdk"
+-- Use the active toolchain for the project (WPILib sets JAVA_HOME).
+local project_jdk = vim.env.JAVA_HOME
+if not project_jdk or project_jdk == "" or not vim.uv.fs_stat(project_jdk .. "/bin/java.exe") then
+  project_jdk = "C:/Users/Public/wpilib/2026/jdk"
+end
 
 local mason = vim.fn.stdpath("data") .. "/mason/packages/jdtls"
 local jdtls_script = mason .. "/bin/jdtls"
@@ -23,7 +27,16 @@ local root = vim.fs.root(0, {
   "gradlew", "mvnw", "pom.xml", "build.gradle", "build.gradle.kts",
   "settings.gradle", "settings.gradle.kts", ".git",
 }) or vim.fn.getcwd()
-local workspace = vim.fs.joinpath(vim.fn.stdpath("cache"), "jdtls", vim.fs.basename(root))
+root = vim.fs.normalize(root)
+local workspace_name = vim.fs.basename(root) .. "-" .. vim.fn.sha256(root):sub(1, 12)
+local workspace = vim.fs.joinpath(vim.fn.stdpath("cache"), "jdtls", workspace_name)
+
+local runtime_version = "17"
+local release_file = project_jdk .. "/release"
+if vim.fn.filereadable(release_file) == 1 then
+  local release = table.concat(vim.fn.readfile(release_file), "\n")
+  runtime_version = release:match('JAVA_VERSION="(%d+)') or runtime_version
+end
 
 local client_id = jdtls.start_or_attach({
   cmd = {
@@ -57,7 +70,7 @@ local client_id = jdtls.start_or_attach({
     java = {
       configuration = {
         runtimes = {
-          { name = "JavaSE-17", path = project_jdk, default = true },
+          { name = "JavaSE-" .. runtime_version, path = project_jdk, default = true },
         },
       },
       completion = {

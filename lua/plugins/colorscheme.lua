@@ -1,16 +1,12 @@
 return {
   "catppuccin/nvim",
+  version = false,
   lazy = false,
   priority = 1000,
   config = function()
     require("catppuccin").setup({
-      transparent = true,
-      transparent_background = true,
-      styles = {
-        sidebars = "transparent",
-        floats = "transparent",
-      },
+        transparent_background = true;
     })
-    vim.cmd.colorscheme("catppuccin-nvim")
+    vim.cmd.colorscheme("catppuccin")
   end,
 }

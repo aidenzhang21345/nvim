@@ -47,7 +47,15 @@ vim.api.nvim_create_user_command("Runracket", function()
 end, {}
 )
 
-vim.keymap.set('n', "n", ":Oil --float\n")
+vim.api.nvim_create_user_command("Rename", function()
+    vim.cmd("lua vim.lsp.buf.rename()")
+end,{}
+)
+
+vim.api.nvim_create_user_command("CodeAction", function()
+    vim.cmd("lua vim.lsp.buf.code_action()")
+end,{}
+)
 
 vim.opt.clipboard = "unnamedplus"
 
@@ -57,6 +65,7 @@ vim.opt.softtabstop = 4
 vim.opt.expandtab = true
 vim.opt.number = true;
 vim.opt.relativenumber = true
+vim.opt.termguicolors = true
 
 vim.diagnostic.config(
 		{
@@ -64,6 +73,5 @@ vim.diagnostic.config(
 		}
 )
 
-vim.api.nvim_set_hl(0, "OilFloat", { bg = "NONE", ctermbg = "NONE" })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE", ctermbg = "NONE" })
 vim.api.nvim_set_hl(0, "FloatBorder", { bg = "NONE", ctermbg = "NONE" })
