@@ -57,6 +57,11 @@ vim.api.nvim_create_user_command("CodeAction", function()
 end,{}
 )
 
+vim.api.nvim_create_user_command("O", function ()
+    vim.cmd("Oil")
+end, {}
+)
+
 vim.opt.clipboard = "unnamedplus"
 
 vim.opt.tabstop = 8 

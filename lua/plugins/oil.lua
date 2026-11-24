@@ -8,6 +8,7 @@ return {
               winblend = 0,
           },
       },
+      skip_confirm_for_simple_edits = false,
   },
   -- Optional dependencies
   dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
