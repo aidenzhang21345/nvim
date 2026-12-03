@@ -6,18 +6,17 @@ local function existing_java(path)
   return path and path ~= "" and vim.uv.fs_stat(path .. "/bin/java.exe") ~= nil
 end
 
--- Set JDTLS_JAVA_HOME to override the runtime used to launch JDTLS. It must be
--- newer than the project's Java toolchain (the Mason package may require 25+).
+-- Set JDTLS_JAVA_HOME to override the runtime used to launch JDTLS (Java 21+).
 local jdtls_java_home = vim.env.JDTLS_JAVA_HOME or "C:/Program Files/Java/jdk-26.0.2"
 local jdtls_java = jdtls_java_home .. "/bin/java.exe"
 local project_jdk = vim.env.JAVA_HOME
 if not existing_java(project_jdk) then project_jdk = "C:/Users/Public/wpilib/2026/jdk" end
 
 local mason = vim.fn.stdpath("data") .. "/mason/packages/jdtls"
-local jdtls_script = mason .. "/bin/jdtls"
-local python = vim.fn.exepath("python")
-if python == "" or not vim.uv.fs_stat(jdtls_java) or not vim.uv.fs_stat(jdtls_script) then
-  vim.notify("JDTLS prerequisites missing. Check JDTLS_JAVA_HOME and the Mason jdtls install.", vim.log.levels.ERROR)
+local launchers = vim.fn.glob(mason .. "/plugins/org.eclipse.equinox.launcher_*.jar", false, true)
+local launcher = launchers[1]
+if not vim.uv.fs_stat(jdtls_java) or not launcher then
+  vim.notify("JDTLS prerequisites missing. Install Java 21+ and the Mason jdtls package; set JDTLS_JAVA_HOME if needed.", vim.log.levels.ERROR)
   return
 end
 if not existing_java(project_jdk) then
@@ -41,7 +40,20 @@ if vim.fn.filereadable(release_file) == 1 then
 end
 
 local config = {
-  cmd = { python, jdtls_script, "--java-executable=" .. jdtls_java, "-data", workspace },
+  cmd = {
+    jdtls_java,
+    "-Declipse.application=org.eclipse.jdt.ls.core.id1",
+    "-Dosgi.bundles.defaultStartLevel=4",
+    "-Declipse.product=org.eclipse.jdt.ls.core.product",
+    "-Dosgi.checkConfiguration=true",
+    "-Xms1G",
+    "--add-modules=ALL-SYSTEM",
+    "--add-opens", "java.base/java.util=ALL-UNNAMED",
+    "--add-opens", "java.base/java.lang=ALL-UNNAMED",
+    "-jar", launcher,
+    "-configuration", mason .. "/config_win",
+    "-data", workspace,
+  },
   root_dir = root,
   capabilities = require("blink.cmp").get_lsp_capabilities(),
   init_options = { bundles = {} },
