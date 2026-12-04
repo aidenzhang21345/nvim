@@ -62,6 +62,8 @@ vim.api.nvim_create_user_command("O", function ()
 end, {}
 )
 
+vim.keymap.set("i", "<C-c>", "<Esc>", {desc = "Exit insert mode indentical to Esc"})
+
 vim.opt.clipboard = "unnamedplus"
 
 vim.opt.tabstop = 8 
